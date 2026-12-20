@@ -119,6 +119,11 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-
 .phone select{width:auto;max-width:48%}
 .phone input{flex:1;min-width:0}
 .muted{color:var(--muted)}
+form[hidden],.success[hidden]{display:none}
+.success{background:var(--surface);border:1px solid var(--accent);border-radius:18px;padding:36px 28px;text-align:center}
+.success .ok-ic{width:56px;height:56px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:28px;font-weight:700;display:grid;place-items:center;margin:0 auto 18px}
+.success h3{font-size:24px;margin:0 0 8px}
+.success p{color:var(--muted);margin:0 0 22px}
 
 footer{padding:34px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -313,6 +318,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <button class="btn" type="submit" data-i18n="send">Надіслати</button>
         <p id="status" class="muted" role="status" aria-live="polite" style="margin:0"></p>
       </form>
+      <div class="success" id="success" role="status" hidden>
+        <div class="ok-ic">✓</div>
+        <h3 data-i18n="ok_h">Заявку надіслано</h3>
+        <p data-i18n="ok_p">Дякую! Я отримав вашу заявку й відповім найближчим часом.</p>
+        <button class="btn ghost sm" type="button" id="again" data-i18n="again">Надіслати ще одну</button>
+      </div>
     </div>
   </div>
 </section>
@@ -385,6 +396,7 @@ var T = {
     ph_name:"Ім'я", ph_msg:"Що потрібно зробити?", send:"Надіслати",
     bad_phone:"Введіть номер телефону повністю.",
     sending:"Надсилаю…",
+    ok_h:"Заявку надіслано", ok_p:"Дякую! Я отримав вашу заявку й відповім найближчим часом.", again:"Надіслати ще одну",
     mail_subject:"Заявка з сайту",
     ok:"Дякую! Заявку надіслано, я відповім найближчим часом.",
     fail:"Не вдалося надіслати. Напишіть мені у WhatsApp або Viber."
@@ -446,6 +458,7 @@ var T = {
     ph_name:"Name", ph_msg:"What needs to be done?", send:"Send",
     bad_phone:"Please enter the full phone number.",
     sending:"Sending…",
+    ok_h:"Request sent", ok_p:"Thank you! I have received your request and will reply soon.", again:"Send another",
     mail_subject:"Request from the website",
     ok:"Thank you! Your request has been sent and I will reply soon.",
     fail:"Could not send. Please message me on WhatsApp or Viber."
@@ -550,6 +563,12 @@ document.getElementById('theme').addEventListener('click', function () {
   applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
 });
 
+document.getElementById('again').addEventListener('click', function () {
+  document.getElementById('success').hidden = true;
+  document.getElementById('f').hidden = false;
+  nmEl.focus();
+});
+
 document.getElementById('y').textContent = new Date().getFullYear();
 document.getElementById('f').addEventListener('submit', function (e) {
   e.preventDefault();
@@ -582,8 +601,10 @@ document.getElementById('f').addEventListener('submit', function (e) {
     });
   }).then(function (res) {
     if (res.ok && (res.j.success === true || res.j.success === 'true')) {
-      st.textContent = T[lang].ok;
+      st.textContent = '';
       form.reset();
+      form.hidden = true;
+      document.getElementById('success').hidden = false;
     } else {
       st.textContent = T[lang].fail;
     }
