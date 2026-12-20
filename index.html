@@ -110,26 +110,17 @@ section h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:14px;max-width:22ch}
 .opt p{margin:0;color:var(--muted);font-size:16px}
 .note{color:var(--muted);margin:22px 0 0;font-size:15px}
 
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
-.direct{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
-form{display:grid;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px}
-input,textarea,select{width:100%;padding:13px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-size:16px}
-input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-offset:-1px}
-.phone{display:flex;gap:8px}
-.phone select{width:auto;max-width:48%}
-.phone input{flex:1;min-width:0}
+.contact-center{max-width:720px;margin:0 auto;text-align:center}
+.contact-center h2{max-width:none}
+.contact-center .sub{margin:0 auto}
+.direct{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
 .muted{color:var(--muted)}
-form[hidden],.success[hidden]{display:none}
-.success{background:var(--surface);border:1px solid var(--accent);border-radius:18px;padding:36px 28px;text-align:center}
-.success .ok-ic{width:56px;height:56px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:28px;font-weight:700;display:grid;place-items:center;margin:0 auto 18px}
-.success h3{font-size:24px;margin:0 0 8px}
-.success p{color:var(--muted);margin:0 0 22px}
 
 footer{padding:34px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 @media (max-width:900px){
-  .hero-grid,.case,.contact-grid,.cols2{grid-template-columns:1fr}
+  .hero-grid,.case,.cols2{grid-template-columns:1fr}
   .case-main{border-right:0;border-bottom:1px solid var(--line)}
   .steps{grid-template-columns:1fr 1fr}
   .proof{grid-template-columns:1fr 1fr}
@@ -297,32 +288,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section id="contact">
   <div class="wrap">
-    <div class="contact-grid">
-      <div>
-        <p class="eyebrow" data-i18n="contact_eyebrow">Контакти</p>
-        <h2 data-i18n="contact_h">Опишіть задачу, і я відповім протягом дня</h2>
-        <p class="sub" style="margin-bottom:0" data-i18n="contact_p">Кількох речень достатньо. Скажу, що можна зробити, як це буде працювати і скільки це коштуватиме.</p>
-        <div class="direct">
-          <a class="btn ghost sm" href="https://wa.me/380965050001" target="_blank" rel="noopener">WhatsApp</a>
-          <a class="btn ghost sm" href="viber://chat?number=%2B380965050001">Viber</a>
-        </div>
-      </div>
-      <form id="f">
-        <input name="name" id="nm" data-i18n-ph="ph_name" placeholder="Ім'я" autocomplete="given-name" maxlength="60" required>
-        <div class="phone">
-          <select id="cc" aria-label="Country"></select>
-          <input id="ph" type="tel" inputmode="numeric" autocomplete="tel-national" required>
-        </div>
-        <textarea name="message" rows="4" data-i18n-ph="ph_msg" placeholder="Що потрібно зробити?"></textarea>
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-        <button class="btn" type="submit" data-i18n="send">Надіслати</button>
-        <p id="status" class="muted" role="status" aria-live="polite" style="margin:0"></p>
-      </form>
-      <div class="success" id="success" role="status" hidden>
-        <div class="ok-ic">✓</div>
-        <h3 data-i18n="ok_h">Заявку надіслано</h3>
-        <p data-i18n="ok_p">Дякую! Я отримав вашу заявку й відповім найближчим часом.</p>
-        <button class="btn ghost sm" type="button" id="again" data-i18n="again">Надіслати ще одну</button>
+    <div class="contact-center">
+      <p class="eyebrow" data-i18n="contact_eyebrow">Контакти</p>
+      <h2 data-i18n="contact_h">Опишіть задачу, і я відповім протягом дня</h2>
+      <p class="sub" data-i18n="contact_p">Кількох речень достатньо. Скажу, що можна зробити, як це буде працювати і скільки це коштуватиме.</p>
+      <div class="direct">
+        <a class="btn" href="https://wa.me/380965050001" target="_blank" rel="noopener" data-i18n="wa_btn">Написати у WhatsApp</a>
+        <a class="btn ghost" href="viber://chat?number=%2B380965050001" data-i18n="vb_btn">Написати у Viber</a>
       </div>
     </div>
   </div>
@@ -393,13 +365,7 @@ var T = {
     formats_note:"Фіксована ціна після обговорення задачі. Підтримка після запуску за домовленістю.",
     contact_eyebrow:"Контакти", contact_h:"Опишіть задачу, і я відповім протягом дня",
     contact_p:"Кількох речень достатньо. Скажу, що можна зробити, як це буде працювати і скільки це коштуватиме.",
-    ph_name:"Ім'я", ph_msg:"Що потрібно зробити?", send:"Надіслати",
-    bad_phone:"Введіть номер телефону повністю.",
-    sending:"Надсилаю…",
-    ok_h:"Заявку надіслано", ok_p:"Дякую! Я отримав вашу заявку й відповім найближчим часом.", again:"Надіслати ще одну",
-    mail_subject:"Заявка з сайту",
-    ok:"Дякую! Заявку надіслано, я відповім найближчим часом.",
-    fail:"Не вдалося надіслати. Напишіть мені у WhatsApp або Viber."
+    wa_btn:"Написати у WhatsApp", vb_btn:"Написати у Viber",
   },
   en: {
     title: "Web developer: websites, online stores, CRM systems",
@@ -455,80 +421,9 @@ var T = {
     formats_note:"Fixed price after we discuss the task. Support after launch by agreement.",
     contact_eyebrow:"Contact", contact_h:"Describe your task and I will reply within a day",
     contact_p:"A few sentences are enough. I will tell you what can be done, how it will work and what it will cost.",
-    ph_name:"Name", ph_msg:"What needs to be done?", send:"Send",
-    bad_phone:"Please enter the full phone number.",
-    sending:"Sending…",
-    ok_h:"Request sent", ok_p:"Thank you! I have received your request and will reply soon.", again:"Send another",
-    mail_subject:"Request from the website",
-    ok:"Thank you! Your request has been sent and I will reply soon.",
-    fail:"Could not send. Please message me on WhatsApp or Viber."
+    wa_btn:"Message on WhatsApp", vb_btn:"Message on Viber",
   }
 };
-
-var C = [
-  { id:'ua', code:'+380', mask:'XX XXX XX XX', min:9, ph:'50 123 45 67', uk:'Україна', en:'Ukraine' },
-  { id:'pl', code:'+48', mask:'XXX XXX XXX', min:9, ph:'512 345 678', uk:'Польща', en:'Poland' },
-  { id:'de', code:'+49', mask:'XXXX XXXXXXX', min:10, ph:'1512 3456789', uk:'Німеччина', en:'Germany' },
-  { id:'us', code:'+1', mask:'XXX XXX XXXX', min:10, ph:'201 555 0123', uk:'США / Канада', en:'USA / Canada' },
-  { id:'gb', code:'+44', mask:'XXXX XXXXXX', min:10, ph:'7400 123456', uk:'Велика Британія', en:'United Kingdom' },
-  { id:'cz', code:'+420', mask:'XXX XXX XXX', min:9, ph:'601 123 456', uk:'Чехія', en:'Czechia' },
-  { id:'ro', code:'+40', mask:'XXX XXX XXX', min:9, ph:'712 345 678', uk:'Румунія', en:'Romania' },
-  { id:'md', code:'+373', mask:'XX XXX XXX', min:8, ph:'60 123 456', uk:'Молдова', en:'Moldova' }
-];
-
-var ccEl = document.getElementById('cc');
-var phEl = document.getElementById('ph');
-var nmEl = document.getElementById('nm');
-
-function country() {
-  return C.filter(function (c) { return c.id === ccEl.value; })[0] || C[0];
-}
-
-function maxDigits(c) {
-  return c.mask.replace(/[^X]/g, '').length;
-}
-
-function formatPhone(raw, c) {
-  var d = raw.replace(/\D/g, '');
-  var max = maxDigits(c);
-  var cd = c.code.replace(/\D/g, '');
-  if (d.length > max && d.indexOf(cd) === 0) d = d.slice(cd.length);
-  if (c.id === 'ua' && d.charAt(0) === '0') d = d.slice(1);
-  d = d.slice(0, max);
-  var out = '', i = 0;
-  for (var k = 0; k < c.mask.length && i < d.length; k++) {
-    if (c.mask.charAt(k) === 'X') { out += d.charAt(i++); } else { out += c.mask.charAt(k); }
-  }
-  return out;
-}
-
-function buildCountries() {
-  var cur = ccEl.value || 'ua';
-  ccEl.innerHTML = '';
-  C.forEach(function (c) {
-    var o = document.createElement('option');
-    o.value = c.id;
-    o.textContent = c[lang] + ' ' + c.code;
-    ccEl.appendChild(o);
-  });
-  ccEl.value = cur;
-  phEl.placeholder = country().ph;
-}
-
-nmEl.addEventListener('input', function () {
-  var v = nmEl.value.replace(/[^\p{L}\s'’\-]/gu, '');
-  if (v !== nmEl.value) nmEl.value = v;
-});
-phEl.addEventListener('input', function () {
-  phEl.value = formatPhone(phEl.value, country());
-});
-phEl.addEventListener('keydown', function (e) {
-  if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !/\d/.test(e.key)) e.preventDefault();
-});
-ccEl.addEventListener('change', function () {
-  phEl.placeholder = country().ph;
-  phEl.value = formatPhone(phEl.value, country());
-});
 
 var lang = 'uk';
 try {
@@ -544,9 +439,7 @@ function applyLang(l) {
   document.title = d.title;
   document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = d[el.dataset.i18n]; });
   document.querySelectorAll('[data-i18n-html]').forEach(function (el) { el.innerHTML = d[el.dataset.i18nHtml]; });
-  document.querySelectorAll('[data-i18n-ph]').forEach(function (el) { el.placeholder = d[el.dataset.i18nPh]; });
   document.querySelectorAll('.lang button').forEach(function (b) { b.classList.toggle('on', b.dataset.lang === l); });
-  buildCountries();
   try { localStorage.setItem('lang', l); } catch (e) {}
 }
 
@@ -563,58 +456,7 @@ document.getElementById('theme').addEventListener('click', function () {
   applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
 });
 
-document.getElementById('again').addEventListener('click', function () {
-  document.getElementById('success').hidden = true;
-  document.getElementById('f').hidden = false;
-  nmEl.focus();
-});
-
 document.getElementById('y').textContent = new Date().getFullYear();
-document.getElementById('f').addEventListener('submit', function (e) {
-  e.preventDefault();
-  var form = e.target, btn = form.querySelector('button[type="submit"]'), st = document.getElementById('status');
-  var c = country();
-  if (phEl.value.replace(/\D/g, '').length < c.min) {
-    st.textContent = T[lang].bad_phone;
-    phEl.focus();
-    return;
-  }
-  var data = new FormData(form);
-  data.append('phone', c.code + ' ' + phEl.value);
-  data.append('_subject', T[lang].mail_subject);
-  data.append('_captcha', 'false');
-  data.append('_template', 'table');
-  btn.disabled = true;
-  st.textContent = T[lang].sending;
-  var ctrl = new AbortController();
-  var timer = setTimeout(function () { ctrl.abort(); }, 20000);
-  fetch('https://formsubmit.co/ajax/inko.vlad@gmail.com', {
-    method: 'POST',
-    headers: { 'Accept': 'application/json' },
-    body: data,
-    signal: ctrl.signal
-  }).then(function (r) {
-    return r.text().then(function (t) {
-      var j = {};
-      try { j = JSON.parse(t); } catch (e) {}
-      return { ok: r.ok, j: j };
-    });
-  }).then(function (res) {
-    if (res.ok && (res.j.success === true || res.j.success === 'true')) {
-      st.textContent = '';
-      form.reset();
-      form.hidden = true;
-      document.getElementById('success').hidden = false;
-    } else {
-      st.textContent = T[lang].fail;
-    }
-  }).catch(function () {
-    st.textContent = T[lang].fail;
-  }).then(function () {
-    clearTimeout(timer);
-    btn.disabled = false;
-  });
-});
 
 applyLang(lang);
 document.getElementById('theme').textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀' : '☾';
