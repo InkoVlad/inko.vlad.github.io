@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Веб-розробник: сайти, інтернет-магазини, CRM-системи</title>
-<meta name="description" content="Сайти на WordPress, інтернет-магазини на PHP (Laravel) та Python, CRM-системи під ключ та інтеграції з наявними.">
+<meta name="description" content="Сайти на WordPress, інтернет-магазини на PHP (Laravel) та Python, веб-застосунки на JavaScript і React, CRM-системи під ключ та інтеграції.">
 <script>
 (function () {
   var t = 'dark';
@@ -17,157 +17,312 @@
 })();
 </script>
 <style>
-:root{--bg:#0f1720;--card:#17222e;--text:#e8eef4;--muted:#9fb0c0;--accent:#38d39f;--on-accent:#06251a;--line:#243445}
-[data-theme="light"]{--bg:#f4f7f6;--card:#ffffff;--text:#0f1720;--muted:#4a5568;--accent:#0c7a58;--on-accent:#ffffff;--line:#d5dfdc}
+:root{--bg:#0a0e13;--surface:#10161d;--surface2:#151d26;--text:#edf1f5;--muted:#8d9aa9;--accent:#3ddc97;--on-accent:#04180f;--line:#1d2732}
+[data-theme="light"]{--bg:#f7f6f2;--surface:#ffffff;--surface2:#f0eee8;--text:#11161c;--muted:#5a6572;--accent:#0a6b4f;--on-accent:#ffffff;--line:#e2dfd7}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;transition:background .2s,color .2s}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;transition:background .2s,color .2s}
 a{color:var(--accent)}
-.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
-header{padding:20px 0;border-bottom:1px solid var(--line)}
-header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.logo{font-weight:700;font-size:18px;color:var(--text);text-decoration:none}
-nav{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px}
-nav a{color:var(--muted);text-decoration:none;font-size:15px}
-nav a:hover{color:var(--accent)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{letter-spacing:-.02em;line-height:1.15;margin:0}
+
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;height:68px}
+.logo{font-weight:700;font-size:18px;color:var(--text);text-decoration:none;letter-spacing:-.01em}
+.logo i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-left:6px;vertical-align:middle}
+nav{display:flex;align-items:center;gap:22px}
+nav .links{display:flex;gap:22px}
+nav a.l{color:var(--muted);text-decoration:none;font-size:14px}
+nav a.l:hover{color:var(--text)}
 .lang{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.lang button{background:transparent;color:var(--muted);padding:5px 11px;font-size:13px;font-weight:600;cursor:pointer;border:0;font-family:inherit}
-.lang button.on{background:var(--accent);color:var(--on-accent)}
-.theme{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:16px;cursor:pointer;line-height:1.4}
-.theme:hover{border-color:var(--accent)}
-.hero{padding:80px 0 60px}
-.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin:0 0 18px;max-width:20ch}
-.hero p{font-size:18px;color:var(--muted);max-width:60ch;margin:0 0 28px}
-.btn{display:inline-block;background:var(--accent);color:var(--on-accent);padding:13px 24px;border-radius:10px;font-weight:700;text-decoration:none}
-.btn.alt{background:transparent;color:var(--text);border:1px solid var(--line);margin-left:10px}
-section{padding:56px 0;border-top:1px solid var(--line)}
-h2{font-size:28px;margin:0 0 26px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
-.card h3{margin:0 0 8px;font-size:19px}
-.card p{margin:0;color:var(--muted);font-size:15px}
-.tag{display:inline-block;font-size:12px;color:var(--accent);border:1px solid var(--accent);border-radius:99px;padding:2px 10px;margin-bottom:10px}
-ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:14px}
-ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px 16px 64px;position:relative}
-ol.steps li::before{content:counter(s);position:absolute;left:20px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:700;display:grid;place-items:center}
-form{display:grid;gap:12px;max-width:520px}
-input,textarea{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit}
-button.btn{cursor:pointer;border:0;font:inherit;font-weight:700}
-footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.muted{color:var(--muted)}
+.lang button{background:transparent;color:var(--muted);padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer;border:0;font-family:inherit}
+.lang button.on{background:var(--text);color:var(--bg)}
+.theme{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:8px;width:34px;height:30px;font-size:15px;cursor:pointer;line-height:1}
+.theme:hover{border-color:var(--muted)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:var(--on-accent);padding:14px 26px;border-radius:10px;font-weight:650;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .15s,opacity .15s}
+.btn:hover{opacity:.92;transform:translateY(-1px)}
+.btn.sm{padding:9px 18px;font-size:14px}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--muted)}
+.btn:disabled{opacity:.6;cursor:default;transform:none}
+
+.eyebrow{font-size:12px;font-weight:650;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 16px}
+section{padding:96px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:14px;max-width:22ch}
+.sub{color:var(--muted);font-size:18px;max-width:58ch;margin:0 0 48px}
+
+.hero{padding:88px 0 72px;border-top:0}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(36px,5.4vw,60px);font-weight:700;margin-bottom:22px}
+.hero p.lead{font-size:19px;color:var(--muted);max-width:52ch;margin:0 0 34px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.proof{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:72px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.proof div{padding:20px 22px;border-left:1px solid var(--line);font-size:14px;color:var(--muted);line-height:1.45}
+.proof div:first-child{border-left:0}
+.proof b{display:block;color:var(--text);font-size:15px;margin-bottom:4px;font-weight:650}
+
+.mock{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.mock-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.mock-h b{font-size:15px}
+.mock-h span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.car{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 16px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:var(--surface2)}
+.car:last-of-type{margin-bottom:16px}
+.car strong{display:block;font-size:15px;font-weight:600}
+.car small{color:var(--muted);font-size:12px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:650;padding:4px 11px;border-radius:99px;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.free{color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.pill.busy{color:var(--muted);background:color-mix(in srgb,var(--muted) 16%,transparent)}
+.mock .btn{width:100%;padding:12px}
+
+.svc{display:grid;grid-template-columns:64px 1fr 1.5fr;gap:24px;padding:28px 0;border-top:1px solid var(--line);align-items:baseline}
+.svc:last-child{border-bottom:1px solid var(--line)}
+.svc .n{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.svc h3{font-size:21px;font-weight:650}
+.svc p{margin:0;color:var(--muted);font-size:16px}
+
+.case{display:grid;grid-template-columns:1fr 1.2fr;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.case-main{padding:40px;border-right:1px solid var(--line)}
+.case-main h3{font-size:30px;margin:0 0 16px}
+.case-main p{color:var(--muted);font-size:17px;margin:0 0 24px}
+.case-main .ext{display:inline-block;font-weight:650;margin-bottom:26px;text-decoration:none;border-bottom:1px solid var(--accent)}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tags span{font-size:12px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:4px 12px}
+.feats{display:grid}
+.feat{padding:28px 36px;border-top:1px solid var(--line)}
+.feat:first-child{border-top:0}
+.feat h4{margin:0 0 6px;font-size:18px;display:flex;align-items:center;gap:12px}
+.feat h4 em{font-style:normal;color:var(--accent);font-size:13px;font-weight:650;letter-spacing:.08em}
+.feat p{margin:0;color:var(--muted);font-size:15.5px}
+.status{display:inline-block;vertical-align:middle;margin-left:12px;font-size:12px;font-weight:650;letter-spacing:.04em;color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);border-radius:99px;padding:3px 11px}
+.case-next{margin-top:18px;color:var(--muted);font-size:15px}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.step{padding:26px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.step b{display:block;font-size:13px;color:var(--accent);margin-bottom:14px;letter-spacing:.1em}
+.step h3{font-size:19px;margin-bottom:8px}
+.step p{margin:0;color:var(--muted);font-size:15px}
+
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.opt{padding:32px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.opt h3{font-size:22px;margin-bottom:10px}
+.opt p{margin:0;color:var(--muted);font-size:16px}
+.note{color:var(--muted);margin:22px 0 0;font-size:15px}
+
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.direct{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
+form{display:grid;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px}
+input,textarea,select{width:100%;padding:13px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-size:16px}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-offset:-1px}
 .phone{display:flex;gap:8px}
-.phone select{width:auto;max-width:48%;padding:12px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit}
+.phone select{width:auto;max-width:48%}
 .phone input{flex:1;min-width:0}
+.muted{color:var(--muted)}
+
+footer{padding:34px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .hero-grid,.case,.contact-grid,.cols2{grid-template-columns:1fr}
+  .case-main{border-right:0;border-bottom:1px solid var(--line)}
+  .steps{grid-template-columns:1fr 1fr}
+  .proof{grid-template-columns:1fr 1fr}
+  .proof div:nth-child(3){border-left:0}
+  .proof div:nth-child(n+3){border-top:1px solid var(--line)}
+  .svc{grid-template-columns:40px 1fr;gap:8px 16px}
+  .svc p{grid-column:2}
+  nav .links{display:none}
+  section{padding:68px 0}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:1fr}
+  .case-main{padding:28px}
+  .feat{padding:24px 28px}
+  header .wrap{height:60px}
+  nav{gap:10px}
+  nav .btn{display:none}
+}
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap">
-    <a class="logo" href="#">Vladyslav</a>
+    <a class="logo" href="#">Vladyslav<i></i></a>
     <nav>
-      <a href="#services" data-i18n="nav_services">Послуги</a>
-      <a href="#cases" data-i18n="nav_cases">Кейси</a>
-      <a href="#process" data-i18n="nav_process">Як працюю</a>
-      <a href="#formats" data-i18n="nav_formats">Формати</a>
-      <a href="#contact" data-i18n="nav_contact">Контакти</a>
+      <div class="links">
+        <a class="l" href="#services" data-i18n="nav_services">Послуги</a>
+        <a class="l" href="#case" data-i18n="nav_case">Кейс</a>
+        <a class="l" href="#process" data-i18n="nav_process">Процес</a>
+        <a class="l" href="#formats" data-i18n="nav_formats">Формати</a>
+      </div>
       <span class="lang" role="group" aria-label="Language">
         <button type="button" data-lang="uk" class="on">UA</button>
         <button type="button" data-lang="en">EN</button>
       </span>
       <button type="button" class="theme" id="theme" aria-label="Theme">☾</button>
+      <a class="btn sm" href="#contact" data-i18n="nav_cta">Обговорити проєкт</a>
     </nav>
   </div>
 </header>
 
 <main>
-<div class="wrap">
 
-  <div class="hero">
-    <h1 data-i18n="hero_title">Сайти, магазини та CRM, які приносять заявки</h1>
-    <p data-i18n="hero_text">Розробляю сайти на WordPress, інтернет-магазини на PHP (Laravel) і Python, створюю CRM-системи та інтегрую наявні. Пояснюю простою мовою і лишаюсь на зв'язку після запуску.</p>
-    <a class="btn" href="#contact" data-i18n="hero_btn1">Обговорити проєкт</a>
-    <a class="btn alt" href="#cases" data-i18n="hero_btn2">Подивитись кейси</a>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow" data-i18n="hero_eyebrow">Веб-розробка · CRM · інтеграції</p>
+        <h1 data-i18n="hero_title">Сайти й системи, які приймають заявки замість вас</h1>
+        <p class="lead" data-i18n="hero_text">Розробляю сайти на WordPress, інтернет-магазини на PHP (Laravel) і Python, створюю CRM-системи та підключаю наявні. Ваш бізнес отримує інструмент, а не просто сторінку.</p>
+        <div class="cta">
+          <a class="btn" href="#contact" data-i18n="hero_btn1">Обговорити проєкт</a>
+          <a class="btn ghost" href="#case" data-i18n="hero_btn2">Подивитись кейс</a>
+        </div>
+      </div>
+      <div class="mock" aria-hidden="true">
+        <div class="mock-h"><b data-i18n="mock_title">Автопарк</b><span data-i18n="mock_label">Приклад інтерфейсу</span></div>
+        <div class="car"><div><strong>Chevrolet Lacetti</strong><small data-i18n="mock_sub">Оренда за добу</small></div><span class="pill free" data-i18n="free">Вільне</span></div>
+        <div class="car"><div><strong>Chevrolet Aveo</strong><small data-i18n="mock_sub2">Оренда за добу</small></div><span class="pill busy" data-i18n="busy">Зайняте</span></div>
+        <div class="car"><div><strong>Daewoo Lanos</strong><small data-i18n="mock_sub3">Оренда за добу</small></div><span class="pill free" data-i18n="free2">Вільне</span></div>
+        <div class="btn" data-i18n="mock_btn">Забронювати</div>
+      </div>
+    </div>
+    <div class="proof">
+      <div><b data-i18n="pr1_h">WordPress, Laravel, Python</b><span data-i18n="pr1_p">Обираю технологію під задачу, а не навпаки</span></div>
+      <div><b data-i18n="pr2_h">Фіксована ціна</b><span data-i18n="pr2_p">Обсяг робіт описаний до початку</span></div>
+      <div><b data-i18n="pr3_h">Тестова копія</b><span data-i18n="pr3_p">Бачите результат до запуску на живому сайті</span></div>
+      <div><b data-i18n="pr4_h">Підтримка</b><span data-i18n="pr4_p">Лишаюсь на зв'язку після запуску</span></div>
+    </div>
   </div>
+</section>
 
-  <section id="services">
-    <h2 data-i18n="services_h">Що я роблю</h2>
-    <div class="grid">
-      <div class="card"><h3 data-i18n="s1_h">Сайти на WordPress</h3><p data-i18n="s1_p">Візитка, каталог послуг чи лендінг на WordPress та Elementor, що добре виглядає на телефоні.</p></div>
-      <div class="card"><h3 data-i18n="s5_h">Інтернет-магазини</h3><p data-i18n="s5_p">Магазини на PHP (Laravel) та Python-фреймворках: каталог, кошик, оплата, особистий кабінет.</p></div>
-      <div class="card"><h3 data-i18n="s6_h">CRM-системи під ключ</h3><p data-i18n="s6_p">Створюю CRM під ваші процеси: клієнти, замовлення, статуси, ролі менеджерів, звіти.</p></div>
-      <div class="card"><h3 data-i18n="s4_h">Інтеграції з наявними CRM</h3><p data-i18n="s4_p">Підключаю сайт чи магазин до вашої CRM: заявки йдуть у CRM, а статуси з CRM показуються на сайті.</p></div>
-      <div class="card"><h3 data-i18n="s3_h">Бронювання та каталоги</h3><p data-i18n="s3_p">Прості системи: менеджер виставляє товар чи авто, відвідувач бачить, що вільне, і залишає заявку.</p></div>
-      <div class="card"><h3 data-i18n="s2_h">Доопрацювання старих сайтів</h3><p data-i18n="s2_p">Прискорення, виправлення помилок, оновлення дизайну без повної переробки.</p></div>
+<section id="services">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="services_eyebrow">Послуги</p>
+    <h2 data-i18n="services_h">Що я роблю для бізнесу</h2>
+    <p class="sub" data-i18n="services_sub">Від сайту-візитки до власної CRM. Беру на себе задачу цілком і пояснюю простою мовою.</p>
+    <div>
+      <div class="svc"><span class="n">01</span><h3 data-i18n="s1_h">Сайти на WordPress</h3><p data-i18n="s1_p">Візитка, каталог послуг чи лендінг на WordPress та Elementor, що добре виглядає на телефоні.</p></div>
+      <div class="svc"><span class="n">02</span><h3 data-i18n="s5_h">Інтернет-магазини</h3><p data-i18n="s5_p">Магазини на PHP (Laravel) та Python-фреймворках: каталог, кошик, оплата, особистий кабінет.</p></div>
+      <div class="svc"><span class="n">03</span><h3 data-i18n="s6_h">CRM-системи під ключ</h3><p data-i18n="s6_p">CRM під ваші процеси: клієнти, замовлення, статуси, ролі менеджерів, звіти.</p></div>
+      <div class="svc"><span class="n">04</span><h3 data-i18n="s4_h">Інтеграції з сервісами</h3><p data-i18n="s4_p">Підключаю сайт чи магазин до вашої CRM, платіжних систем, служб доставки та Telegram-сповіщень.</p></div>
+      <div class="svc"><span class="n">05</span><h3 data-i18n="s7_h">Веб-застосунки на JS і React</h3><p data-i18n="s7_p">Інтерактивні інтерфейси, особисті кабінети та панелі керування на JavaScript і React.</p></div>
+      <div class="svc"><span class="n">06</span><h3 data-i18n="s3_h">Бронювання та каталоги</h3><p data-i18n="s3_p">Менеджер виставляє товар чи авто, відвідувач бачить, що вільне, і залишає заявку.</p></div>
+      <div class="svc"><span class="n">07</span><h3 data-i18n="s8_h">Швидкість і SEO</h3><p data-i18n="s8_p">Швидке завантаження, технічне SEO та підключення аналітики, щоб сайт знаходили в пошуку.</p></div>
+      <div class="svc"><span class="n">08</span><h3 data-i18n="s2_h">Доопрацювання старих сайтів</h3><p data-i18n="s2_p">Прискорення, виправлення помилок, оновлення дизайну без повної переробки.</p></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="cases">
-    <h2 data-i18n="cases_h">Кейси</h2>
-    <div class="grid">
-      <div class="card">
-        <span class="tag">WordPress · Elementor</span>
-        <h3 data-i18n="c1_h">Система бронювання авто</h3>
-        <p data-i18n="c1_p">Для компанії з оренди авто: менеджер керує списком авто в адмінці чи CRM, на сайті видно «вільне / зайняте», а клієнт залишає заявку.</p>
+<section id="case">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="case_eyebrow">Кейс</p>
+    <h2 data-i18n="case_h">Оренда авто з бронюванням онлайн</h2>
+    <p class="sub" data-i18n="case_sub">Як сайт компанії з оренди авто став інструментом, а не візиткою.</p>
+    <div class="case">
+      <div class="case-main">
+        <h3>DriveGo</h3>
+        <p data-i18n="case_p">Компанії з оренди авто було потрібно, щоб відвідувачі бачили, які авто вільні, і могли одразу залишити заявку, а менеджери керували автопарком там, де вже працюють.</p>
+        <a class="ext" href="https://drivego.com.ua/" target="_blank" rel="noopener noreferrer">drivego.com.ua ↗</a>
+        <div class="tags"><span>WordPress</span><span data-i18n="tag_booking">Бронювання</span><span data-i18n="tag_crm">Інтеграція з CRM</span></div>
       </div>
-      <div class="card">
-        <span class="tag" data-i18n="c2_tag">Скоро</span>
-        <h3 data-i18n="c2_h">Ваш проєкт</h3>
-        <p data-i18n="c2_p">Тут буде наступний кейс. Розкажіть про задачу, і ми обговоримо, що можна зробити.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="process">
-    <h2 data-i18n="process_h">Як це відбувається</h2>
-    <ol class="steps">
-      <li data-i18n-html="p1"><strong>Розмова.</strong> З'ясовую задачу, терміни та бюджет.</li>
-      <li data-i18n-html="p2"><strong>Пропозиція.</strong> Фіксована ціна і чітко описаний обсяг робіт.</li>
-      <li data-i18n-html="p3"><strong>Розробка.</strong> Працюю на тестовій копії, показую результат до запуску.</li>
-      <li data-i18n-html="p4"><strong>Запуск і підтримка.</strong> Переношу на ваш хостинг і лишаюсь на зв'язку для правок.</li>
-    </ol>
-  </section>
-
-  <section id="formats">
-    <h2 data-i18n="formats_h">Формати співпраці</h2>
-    <div class="grid">
-      <div class="card">
-        <h3 data-i18n="f1_h">Сайт або інтернет-магазин</h3>
-        <p data-i18n="f1_p">Новий проєкт або доопрацювання існуючого: на WordPress, PHP (Laravel) чи Python. Каталог, форми, адаптація під телефон.</p>
-      </div>
-      <div class="card">
-        <h3 data-i18n="f2_h">CRM: власна або інтеграція</h3>
-        <p data-i18n="f2_p">Розробка CRM-системи з нуля або підключення сайту до вашої CRM, наприклад KeyCRM: заявки та статуси синхронізуються.</p>
+      <div class="feats">
+        <div class="feat"><h4><em>01</em><span data-i18n="cf1_h">Система бронювання</span></h4><p data-i18n="cf1_p">Кожне авто в каталозі має статус «вільне» або «зайняте», тож відвідувач одразу бачить, що доступне.</p></div>
+        <div class="feat"><h4><em>02</em><span data-i18n="cf2_h">Інтеграція з CRM</span></h4><p data-i18n="cf2_p">Авто й броні ведуться в KeyCRM, а сайт підтягує статуси автоматично. За потреби керування можна повернути в адмінку сайту.</p></div>
+        <div class="feat"><h4><em>03</em><span data-i18n="cf3_h">Форми заявок</span></h4><p data-i18n="cf3_p">Заявка з сайту одразу приходить менеджеру.</p></div>
       </div>
     </div>
-    <p class="muted" style="margin-top:18px" data-i18n="formats_note">Фіксована ціна після обговорення задачі. Підтримка після запуску за домовленістю.</p>
-  </section>
-
-  <section id="contact">
-    <h2 data-i18n="contact_h">Напишіть мені</h2>
-    <p class="muted" style="margin-top:-10px" data-i18n="contact_p">Опишіть задачу кількома реченнями, і я відповім протягом дня.</p>
-    <form id="f">
-      <input name="name" id="nm" data-i18n-ph="ph_name" placeholder="Ім'я" autocomplete="given-name" maxlength="60" required>
-      <div class="phone">
-        <select id="cc" aria-label="Country"></select>
-        <input id="ph" type="tel" inputmode="numeric" autocomplete="tel-national" required>
+    <div class="case" style="margin-top:24px">
+      <div class="case-main">
+        <h3>Meyt</h3>
+        <p data-i18n="case2_p">Студії дизайну та будівництва потрібен був сайт-портфоліо, де клієнт сам знаходить схожі проєкти за типом приміщення, площею, роком і регіоном.</p>
+        <a class="ext" href="https://meyt.com.ua/" target="_blank" rel="noopener noreferrer">meyt.com.ua ↗</a>
+        <div class="tags"><span>WordPress</span><span data-i18n="tag_plugin">Власний плагін</span><span data-i18n="tag_multi">Багатомовність</span></div>
       </div>
-      <textarea name="message" rows="4" data-i18n-ph="ph_msg" placeholder="Що потрібно зробити?"></textarea>
-      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-      <button class="btn" type="submit" data-i18n="send">Надіслати</button>
-      <p id="status" class="muted" role="status" aria-live="polite" style="margin:0"></p>
-    </form>
-    <p class="muted" style="font-size:15px"><span data-i18n="direct">Або напряму:</span> <a href="https://wa.me/380965050001" target="_blank" rel="noopener">WhatsApp</a> · <a href="viber://chat?number=%2B380965050001">Viber</a></p>
-  </section>
+      <div class="feats">
+        <div class="feat"><h4><em>01</em><span data-i18n="m1_h">Каталог проєктів із фільтром</span></h4><p data-i18n="m1_p">Власний плагін: проєкти фільтруються за типом, площею, роком і регіоном.</p></div>
+        <div class="feat"><h4><em>02</em><span data-i18n="m2_h">Власна тема</span></h4><p data-i18n="m2_p">Тема під проєкт без готових шаблонів: галерея, слайдер, окремі сторінки послуг.</p></div>
+        <div class="feat"><h4><em>03</em><span data-i18n="m3_h">Кілька мов і форма зв'язку</span></h4><p data-i18n="m3_p">Багатомовність і форма зв'язку з перевіркою номера телефону.</p></div>
+      </div>
+    </div>
+    <div class="case" style="margin-top:24px">
+      <div class="case-main">
+        <h3><span data-i18n="c3_name">Квіткова майстерня</span><span class="status" data-i18n="status_wip">У роботі</span></h3>
+        <p data-i18n="case3_p">Інтернет-магазин квітів і букетів: клієнт обирає товар, оформлює замовлення онлайн і бачить історію своїх замовлень.</p>
+        <div class="tags"><span>Laravel</span><span data-i18n="tag_shop">Інтернет-магазин</span><span data-i18n="tag_twolang">Адаптивний дизайн</span></div>
+      </div>
+      <div class="feats">
+        <div class="feat"><h4><em>01</em><span data-i18n="k1_h">Каталог і пошук</span></h4><p data-i18n="k1_p">Товари з варіантами, цінами та наявністю, пошук і фільтри за ціною, приводом, кольором та іншими параметрами.</p></div>
+        <div class="feat"><h4><em>02</em><span data-i18n="k2_h">Замовлення</span></h4><p data-i18n="k2_p">Кошик, самовивіз або доставка, оформлення замовлення й особистий кабінет з історією.</p></div>
+        <div class="feat"><h4><em>03</em><span data-i18n="k3_h">Дві мови та заявки</span></h4><p data-i18n="k3_p">Українська й англійська версії, форми індивідуального замовлення та підписки.</p></div>
+      </div>
+    </div>
+    <p class="case-next" data-i18n="case_next">Наступний кейс може бути вашим.</p>
+  </div>
+</section>
 
-</div>
+<section id="process">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="process_eyebrow">Процес</p>
+    <h2 data-i18n="process_h">Як ми працюємо разом</h2>
+    <p class="sub" data-i18n="process_sub">Чотири кроки без сюрпризів у ціні та термінах.</p>
+    <div class="steps">
+      <div class="step"><b>01</b><h3 data-i18n="p1_h">Розмова</h3><p data-i18n="p1_p">З'ясовую задачу, терміни та бюджет.</p></div>
+      <div class="step"><b>02</b><h3 data-i18n="p2_h">Пропозиція</h3><p data-i18n="p2_p">Фіксована ціна і чітко описаний обсяг робіт.</p></div>
+      <div class="step"><b>03</b><h3 data-i18n="p3_h">Розробка</h3><p data-i18n="p3_p">Працюю на тестовій копії й показую результат до запуску.</p></div>
+      <div class="step"><b>04</b><h3 data-i18n="p4_h">Запуск і підтримка</h3><p data-i18n="p4_p">Переношу на ваш хостинг і лишаюсь на зв'язку для правок.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="formats">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="formats_eyebrow">Формати</p>
+    <h2 data-i18n="formats_h">Два варіанти співпраці</h2>
+    <p class="sub" data-i18n="formats_sub">Оберіть те, що відповідає вашій задачі. Якщо не впевнені, опишіть ситуацію, і підкажу.</p>
+    <div class="cols2">
+      <div class="opt"><h3 data-i18n="f1_h">Сайт або інтернет-магазин</h3><p data-i18n="f1_p">Новий проєкт або доопрацювання існуючого: на WordPress, PHP (Laravel) чи Python. Каталог, форми, адаптація під телефон.</p></div>
+      <div class="opt"><h3 data-i18n="f2_h">CRM: власна або інтеграція</h3><p data-i18n="f2_p">Розробка CRM-системи з нуля або підключення сайту до вашої CRM, наприклад KeyCRM: заявки та статуси синхронізуються.</p></div>
+    </div>
+    <p class="note" data-i18n="formats_note">Фіксована ціна після обговорення задачі. Підтримка після запуску за домовленістю.</p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div>
+        <p class="eyebrow" data-i18n="contact_eyebrow">Контакти</p>
+        <h2 data-i18n="contact_h">Опишіть задачу, і я відповім протягом дня</h2>
+        <p class="sub" style="margin-bottom:0" data-i18n="contact_p">Кількох речень достатньо. Скажу, що можна зробити, як це буде працювати і скільки це коштуватиме.</p>
+        <div class="direct">
+          <a class="btn ghost sm" href="https://wa.me/380965050001" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn ghost sm" href="viber://chat?number=%2B380965050001">Viber</a>
+        </div>
+      </div>
+      <form id="f">
+        <input name="name" id="nm" data-i18n-ph="ph_name" placeholder="Ім'я" autocomplete="given-name" maxlength="60" required>
+        <div class="phone">
+          <select id="cc" aria-label="Country"></select>
+          <input id="ph" type="tel" inputmode="numeric" autocomplete="tel-national" required>
+        </div>
+        <textarea name="message" rows="4" data-i18n-ph="ph_msg" placeholder="Що потрібно зробити?"></textarea>
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <button class="btn" type="submit" data-i18n="send">Надіслати</button>
+        <p id="status" class="muted" role="status" aria-live="polite" style="margin:0"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer>
   <div class="wrap">
     <span>© <span id="y"></span> Vladyslav</span>
-    <span>WordPress · Laravel · Python · CRM</span>
+    <span>WordPress · Laravel · Python · React · CRM</span>
   </div>
 </footer>
 
@@ -175,66 +330,120 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 var T = {
   uk: {
     title: "Веб-розробник: сайти, інтернет-магазини, CRM-системи",
-    nav_services:"Послуги", nav_cases:"Кейси", nav_process:"Як працюю", nav_formats:"Формати", nav_contact:"Контакти",
-    hero_title:"Сайти, магазини та CRM, які приносять заявки",
-    hero_text:"Розробляю сайти на WordPress, інтернет-магазини на PHP (Laravel) і Python, створюю CRM-системи та інтегрую наявні. Пояснюю простою мовою і лишаюсь на зв'язку після запуску.",
+    nav_services:"Послуги", nav_case:"Кейси", nav_process:"Процес", nav_formats:"Формати", nav_cta:"Обговорити проєкт",
+    hero_eyebrow:"Веб-розробка · CRM · інтеграції",
+    hero_title:"Сайти й системи, які приймають заявки замість вас",
+    hero_text:"Розробляю сайти на WordPress, інтернет-магазини на PHP (Laravel) і Python, веб-застосунки на JavaScript і React, створюю CRM-системи та підключаю наявні. Ваш бізнес отримує інструмент, а не просто сторінку.",
     hero_btn1:"Обговорити проєкт", hero_btn2:"Подивитись кейси",
-    services_h:"Що я роблю",
+    mock_title:"Автопарк", mock_label:"Приклад інтерфейсу",
+    mock_sub:"Оренда за добу", mock_sub2:"Оренда за добу", mock_sub3:"Оренда за добу",
+    free:"Вільне", busy:"Зайняте", free2:"Вільне", mock_btn:"Забронювати",
+    pr1_h:"WordPress, Laravel, Python, React", pr1_p:"Обираю технологію під задачу, а не навпаки",
+    pr2_h:"Фіксована ціна", pr2_p:"Обсяг робіт описаний до початку",
+    pr3_h:"Тестова копія", pr3_p:"Бачите результат до запуску на живому сайті",
+    pr4_h:"Підтримка", pr4_p:"Лишаюсь на зв'язку після запуску",
+    services_eyebrow:"Послуги", services_h:"Що я роблю для бізнесу",
+    services_sub:"Від сайту-візитки до власної CRM. Беру на себе задачу цілком і пояснюю простою мовою.",
     s1_h:"Сайти на WordPress", s1_p:"Візитка, каталог послуг чи лендінг на WordPress та Elementor, що добре виглядає на телефоні.",
     s5_h:"Інтернет-магазини", s5_p:"Магазини на PHP (Laravel) та Python-фреймворках: каталог, кошик, оплата, особистий кабінет.",
-    s6_h:"CRM-системи під ключ", s6_p:"Створюю CRM під ваші процеси: клієнти, замовлення, статуси, ролі менеджерів, звіти.",
-    s4_h:"Інтеграції з наявними CRM", s4_p:"Підключаю сайт чи магазин до вашої CRM: заявки йдуть у CRM, а статуси з CRM показуються на сайті.",
-    s3_h:"Бронювання та каталоги", s3_p:"Прості системи: менеджер виставляє товар чи авто, відвідувач бачить, що вільне, і залишає заявку.",
+    s6_h:"CRM-системи під ключ", s6_p:"CRM під ваші процеси: клієнти, замовлення, статуси, ролі менеджерів, звіти.",
+    s4_h:"Інтеграції з сервісами", s4_p:"Підключаю сайт чи магазин до вашої CRM, платіжних систем, служб доставки та Telegram-сповіщень.",
+    s3_h:"Бронювання та каталоги", s3_p:"Менеджер виставляє товар чи авто, відвідувач бачить, що вільне, і залишає заявку.",
     s2_h:"Доопрацювання старих сайтів", s2_p:"Прискорення, виправлення помилок, оновлення дизайну без повної переробки.",
-    cases_h:"Кейси",
-    c1_h:"Система бронювання авто", c1_p:"Для компанії з оренди авто: менеджер керує списком авто в адмінці чи CRM, на сайті видно «вільне / зайняте», а клієнт залишає заявку.",
-    c2_tag:"Скоро", c2_h:"Ваш проєкт", c2_p:"Тут буде наступний кейс. Розкажіть про задачу, і ми обговоримо, що можна зробити.",
-    process_h:"Як це відбувається",
-    p1:"<strong>Розмова.</strong> З'ясовую задачу, терміни та бюджет.",
-    p2:"<strong>Пропозиція.</strong> Фіксована ціна і чітко описаний обсяг робіт.",
-    p3:"<strong>Розробка.</strong> Працюю на тестовій копії, показую результат до запуску.",
-    p4:"<strong>Запуск і підтримка.</strong> Переношу на ваш хостинг і лишаюсь на зв'язку для правок.",
-    formats_h:"Формати співпраці",
+    s7_h:"Веб-застосунки на JS і React", s7_p:"Інтерактивні інтерфейси, особисті кабінети та панелі керування на JavaScript і React.",
+    s8_h:"Швидкість і SEO", s8_p:"Швидке завантаження, технічне SEO та підключення аналітики, щоб сайт знаходили в пошуку.",
+    case_eyebrow:"Кейси", case_h:"Проєкти, що працюють на бізнес клієнтів",
+    case_sub:"Бронювання авто з інтеграцією CRM, портфоліо з фільтром проєктів та інтернет-магазин.",
+    case_p:"Компанії з оренди авто було потрібно, щоб відвідувачі бачили, які авто вільні, і могли одразу залишити заявку, а менеджери керували автопарком там, де вже працюють.",
+    cf1_h:"Система бронювання", cf1_p:"Кожне авто в каталозі має статус «вільне» або «зайняте», тож відвідувач одразу бачить, що доступне.",
+    cf2_h:"Інтеграція з CRM", cf2_p:"Авто й броні ведуться в KeyCRM, а сайт підтягує статуси автоматично. За потреби керування можна повернути в адмінку сайту.",
+    cf3_h:"Форми заявок", cf3_p:"Заявка з сайту одразу приходить менеджеру.",
+    case2_p:"Студії дизайну та будівництва потрібен був сайт-портфоліо, де клієнт сам знаходить схожі проєкти за типом приміщення, площею, роком і регіоном.",
+    m1_h:"Каталог проєктів із фільтром", m1_p:"Власний плагін: проєкти фільтруються за типом, площею, роком і регіоном.",
+    m2_h:"Власна тема", m2_p:"Тема під проєкт без готових шаблонів: галерея, слайдер, окремі сторінки послуг.",
+    m3_h:"Кілька мов і форма зв'язку", m3_p:"Багатомовність і форма зв'язку з перевіркою номера телефону.",
+    tag_booking:"Бронювання", tag_crm:"Інтеграція з CRM", tag_plugin:"Власний плагін", tag_multi:"Багатомовність",
+    c3_name:"Квіткова майстерня", status_wip:"У роботі",
+    case3_p:"Інтернет-магазин квітів і букетів: клієнт обирає товар, оформлює замовлення онлайн і бачить історію своїх замовлень.",
+    k1_h:"Каталог і пошук", k1_p:"Товари з варіантами, цінами та наявністю, пошук і фільтри за ціною, приводом, кольором та іншими параметрами.",
+    k2_h:"Замовлення", k2_p:"Кошик, самовивіз або доставка, оформлення замовлення й особистий кабінет з історією.",
+    k3_h:"Дві мови та заявки", k3_p:"Українська й англійська версії, форми індивідуального замовлення та підписки.",
+    tag_shop:"Інтернет-магазин", tag_twolang:"Адаптивний дизайн",
+    case_next:"Наступний кейс може бути вашим.",
+    process_eyebrow:"Процес", process_h:"Як ми працюємо разом", process_sub:"Чотири кроки без сюрпризів у ціні та термінах.",
+    p1_h:"Розмова", p1_p:"З'ясовую задачу, терміни та бюджет.",
+    p2_h:"Пропозиція", p2_p:"Фіксована ціна і чітко описаний обсяг робіт.",
+    p3_h:"Розробка", p3_p:"Працюю на тестовій копії й показую результат до запуску.",
+    p4_h:"Запуск і підтримка", p4_p:"Переношу на ваш хостинг і лишаюсь на зв'язку для правок.",
+    formats_eyebrow:"Формати", formats_h:"Два варіанти співпраці",
+    formats_sub:"Оберіть те, що відповідає вашій задачі. Якщо не впевнені, опишіть ситуацію, і підкажу.",
     f1_h:"Сайт або інтернет-магазин", f1_p:"Новий проєкт або доопрацювання існуючого: на WordPress, PHP (Laravel) чи Python. Каталог, форми, адаптація під телефон.",
     f2_h:"CRM: власна або інтеграція", f2_p:"Розробка CRM-системи з нуля або підключення сайту до вашої CRM, наприклад KeyCRM: заявки та статуси синхронізуються.",
     formats_note:"Фіксована ціна після обговорення задачі. Підтримка після запуску за домовленістю.",
-    contact_h:"Напишіть мені", contact_p:"Опишіть задачу кількома реченнями, і я відповім протягом дня.",
+    contact_eyebrow:"Контакти", contact_h:"Опишіть задачу, і я відповім протягом дня",
+    contact_p:"Кількох речень достатньо. Скажу, що можна зробити, як це буде працювати і скільки це коштуватиме.",
     ph_name:"Ім'я", ph_msg:"Що потрібно зробити?", send:"Надіслати",
     bad_phone:"Введіть номер телефону повністю.",
-    direct:"Або напряму:",
     mail_subject:"Заявка з сайту",
     ok:"Дякую! Заявку надіслано, я відповім найближчим часом.",
     fail:"Не вдалося надіслати. Напишіть мені у WhatsApp або Viber."
   },
   en: {
     title: "Web developer: websites, online stores, CRM systems",
-    nav_services:"Services", nav_cases:"Case studies", nav_process:"How I work", nav_formats:"Options", nav_contact:"Contact",
-    hero_title:"Websites, online stores and CRMs that bring in leads",
-    hero_text:"I build WordPress websites and online stores on PHP (Laravel) and Python, create custom CRM systems and integrate existing ones. I explain things in plain language and stay in touch after launch.",
+    nav_services:"Services", nav_case:"Case studies", nav_process:"Process", nav_formats:"Options", nav_cta:"Discuss a project",
+    hero_eyebrow:"Web development · CRM · integrations",
+    hero_title:"Websites and systems that take requests for you",
+    hero_text:"I build WordPress websites, online stores on PHP (Laravel) and Python, and web apps in JavaScript and React, create custom CRM systems and connect existing ones. Your business gets a working tool, not just a page.",
     hero_btn1:"Discuss a project", hero_btn2:"See case studies",
-    services_h:"What I do",
+    mock_title:"Vehicle fleet", mock_label:"Interface example",
+    mock_sub:"Daily rental", mock_sub2:"Daily rental", mock_sub3:"Daily rental",
+    free:"Available", busy:"Booked", free2:"Available", mock_btn:"Book",
+    pr1_h:"WordPress, Laravel, Python, React", pr1_p:"I pick the technology for the task, not the other way round",
+    pr2_h:"Fixed price", pr2_p:"The scope is written down before work starts",
+    pr3_h:"Test copy", pr3_p:"You see the result before it goes live",
+    pr4_h:"Support", pr4_p:"I stay in touch after launch",
+    services_eyebrow:"Services", services_h:"What I do for businesses",
+    services_sub:"From a business card site to a custom CRM. I take the whole task on and explain things in plain language.",
     s1_h:"WordPress websites", s1_p:"A business card site, a service catalogue or a landing page on WordPress and Elementor that looks good on a phone.",
     s5_h:"Online stores", s5_p:"Stores on PHP (Laravel) and Python frameworks: catalogue, cart, payments, customer account.",
-    s6_h:"Custom CRM systems", s6_p:"I build a CRM around your processes: clients, orders, statuses, manager roles, reports.",
-    s4_h:"Integrations with existing CRMs", s4_p:"I connect your website or store to your CRM: requests go into the CRM, and statuses from the CRM show up on the site.",
-    s3_h:"Booking and catalogues", s3_p:"Simple systems: a manager lists an item or a car, visitors see what is available and leave a request.",
+    s6_h:"Custom CRM systems", s6_p:"A CRM built around your processes: clients, orders, statuses, manager roles, reports.",
+    s4_h:"Service integrations", s4_p:"I connect your website or store to your CRM, payment systems, delivery services and Telegram notifications.",
+    s3_h:"Booking and catalogues", s3_p:"A manager lists an item or a car, visitors see what is available and leave a request.",
     s2_h:"Updating old websites", s2_p:"Speed-ups, bug fixes and a design refresh without a full rebuild.",
-    cases_h:"Case studies",
-    c1_h:"Car booking system", c1_p:"For a car rental company: a manager runs the list of cars in the admin panel or the CRM, the site shows “available / booked”, and the customer leaves a request.",
-    c2_tag:"Coming soon", c2_h:"Your project", c2_p:"The next case study will go here. Tell me about your task and we will discuss what can be done.",
-    process_h:"How it works",
-    p1:"<strong>Conversation.</strong> I clarify the task, timeline and budget.",
-    p2:"<strong>Proposal.</strong> A fixed price and a clearly described scope of work.",
-    p3:"<strong>Development.</strong> I work on a test copy and show you the result before launch.",
-    p4:"<strong>Launch and support.</strong> I move it to your hosting and stay available for tweaks.",
-    formats_h:"Ways to work together",
+    s7_h:"Web apps in JS and React", s7_p:"Interactive interfaces, customer accounts and dashboards built with JavaScript and React.",
+    s8_h:"Speed and SEO", s8_p:"Fast loading, technical SEO and analytics setup so people can find your site in search.",
+    case_eyebrow:"Case studies", case_h:"Projects that work for the client's business",
+    case_sub:"Car booking with CRM integration, a portfolio with a project filter and an online store.",
+    case_p:"A car rental company needed visitors to see which cars are available and leave a request right away, while managers run the fleet in the tool they already use.",
+    cf1_h:"Booking system", cf1_p:"Every car in the catalogue is marked “available” or “booked”, so visitors see at once what is free.",
+    cf2_h:"CRM integration", cf2_p:"Cars and bookings are managed in KeyCRM, and the site pulls the statuses automatically. If needed, control can be moved back to the site admin.",
+    cf3_h:"Request forms", cf3_p:"A request from the site goes straight to the manager.",
+    case2_p:"A design and construction studio needed a portfolio site where clients find similar projects by room type, area, year and region on their own.",
+    m1_h:"Project catalogue with a filter", m1_p:"A custom plugin: projects are filtered by type, area, year and region.",
+    m2_h:"Custom theme", m2_p:"A theme built for the project with no ready-made templates: gallery, slider and separate service pages.",
+    m3_h:"Several languages and a contact form", m3_p:"Multiple languages and a contact form with phone number validation.",
+    tag_booking:"Booking", tag_crm:"CRM integration", tag_plugin:"Custom plugin", tag_multi:"Multilingual",
+    c3_name:"Flower Workshop", status_wip:"In progress",
+    case3_p:"An online store for flowers and bouquets: the customer picks a product, places an order online and sees their order history.",
+    k1_h:"Catalogue and search", k1_p:"Products with variants, prices and availability, plus search and filters by price, occasion, colour and other parameters.",
+    k2_h:"Orders", k2_p:"Cart, pickup or delivery, checkout and a personal account with order history.",
+    k3_h:"Two languages and requests", k3_p:"Ukrainian and English versions, custom order and subscription request forms.",
+    tag_shop:"Online store", tag_twolang:"Responsive design",
+    case_next:"The next case study could be yours.",
+    process_eyebrow:"Process", process_h:"How we work together", process_sub:"Four steps with no surprises in price or timing.",
+    p1_h:"Conversation", p1_p:"I clarify the task, timeline and budget.",
+    p2_h:"Proposal", p2_p:"A fixed price and a clearly described scope of work.",
+    p3_h:"Development", p3_p:"I work on a test copy and show you the result before launch.",
+    p4_h:"Launch and support", p4_p:"I move it to your hosting and stay available for tweaks.",
+    formats_eyebrow:"Options", formats_h:"Two ways to work together",
+    formats_sub:"Pick what fits your task. If you are not sure, describe the situation and I will advise.",
     f1_h:"Website or online store", f1_p:"A new project or improvements to an existing one: on WordPress, PHP (Laravel) or Python. Catalogue, forms, mobile layout.",
     f2_h:"CRM: custom or integration", f2_p:"A CRM system built from scratch, or your website connected to your CRM, for example KeyCRM, with requests and statuses kept in sync.",
     formats_note:"Fixed price after we discuss the task. Support after launch by agreement.",
-    contact_h:"Get in touch", contact_p:"Describe your task in a few sentences and I will reply within a day.",
+    contact_eyebrow:"Contact", contact_h:"Describe your task and I will reply within a day",
+    contact_p:"A few sentences are enough. I will tell you what can be done, how it will work and what it will cost.",
     ph_name:"Name", ph_msg:"What needs to be done?", send:"Send",
     bad_phone:"Please enter the full phone number.",
-    direct:"Or directly:",
     mail_subject:"Request from the website",
     ok:"Thank you! Your request has been sent and I will reply soon.",
     fail:"Could not send. Please message me on WhatsApp or Viber."
